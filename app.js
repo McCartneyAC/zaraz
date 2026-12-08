@@ -302,8 +302,12 @@ function completeTask(t) {
 /* ── Rendering ─────────────────────────────────────────────── */
 const $ = s => document.querySelector(s);
 const main = $('#main');
-let tickTimer = null;
+let tickTimer = null, renderedView = null;
 function render() {
+  // Keep anything typed but not yet saved when the same screen redraws
+  // (switching apps on a phone triggers a redraw on return).
+  const typed = {};
+  if (renderedView === S.ui.view) main.querySelectorAll('input[id], textarea[id]').forEach(el => { if (el.type !== 'file') typed[el.id] = el.value; });
   if (session) S.ui.view = 'run';
   if (S.ui.view === 'run' && !session) S.ui.view = 'now';
   if (S.ui.view === 'debrief' && !S.ui.debrief) S.ui.view = 'now';
@@ -313,6 +317,8 @@ function render() {
   clearInterval(tickTimer);
   document.title = 'Зараз';
   ({ now: viewNow, run: viewRun, debrief: viewDebrief, queue: viewQueue, stickers: viewStickers, grave: viewGrave, settings: viewSettings }[v] || viewNow)();
+  for (const [id, value] of Object.entries(typed)) { const el = document.getElementById(id); if (el && main.contains(el)) el.value = value; }
+  renderedView = v;
   updateDot();
 }
 function metaLine(t) {
