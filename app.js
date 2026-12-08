@@ -11,7 +11,7 @@ const IMPORTANCE = { 1: 'nice to do', 2: 'matters', 3: 'matters a lot' };
 const SIZES = { quick: 'quick', hours: 'an hour or two', days: 'days of work', ongoing: 'ongoing' };
 const SIZE_DAYS = { quick: 0, hours: 0.5, days: 2, ongoing: 0 };
 const SLICES = [2, 5, 10, 25];
-const THEMES = ['academia', 'cottagecore', 'cyberpunk', 'flat', 'ide', 'kid', 'newspaper', 'zen', 'swing', 'swave'];
+const THEMES = ['academia', 'cottagecore', 'cyberpunk', 'flat', 'ide', 'kid', 'newspaper', 'zen', 'swing', 'swave', 'noir', 'aero', 'hutsul'];
 const THEME_FONTS = {
   academia: 'family=Cormorant+Garamond:wght@400;600&family=Dancing+Script:wght@600',
   cottagecore: 'family=Homemade+Apple&family=Cinzel:wght@600&family=Cormorant+Garamond:wght@400;600',
@@ -22,7 +22,10 @@ const THEME_FONTS = {
   newspaper: 'family=Raleway:wght@400;600&family=Italiana&family=UnifrakturMaguntia',
   zen: 'family=Raleway:wght@200;400;600&family=Nanum+Brush+Script',
   swing: 'family=Cormorant+Garamond:wght@400;600&family=Space+Mono&family=Limelight',
-  swave: 'family=Roboto:wght@400;500&family=Orbitron:wght@600'
+  swave: 'family=Roboto:wght@400;500&family=Orbitron:wght@600',
+  noir: 'family=Special+Elite&family=Bebas+Neue',
+  aero: 'family=Nunito:wght@300;400;700;800',
+  hutsul: 'family=Ruslan+Display&family=Lora:wght@400;600&family=PT+Sans:wght@400;700'
 };
 const TASK_FIELDS = ['id', 'text', 'firstStep', 'importance', 'size', 'due', 'milestone', 'snoozeUntil', 'cooldownUntil',
   'plan', 'bundle', 'notes', 'status', 'created', 'updated', 'lastWorked', 'doneAt', 'starts', 'skips', 'minutes'];
@@ -194,8 +197,36 @@ function cooldown(t) { updateTask(t, { cooldownUntil: Date.now() + 3 * HOUR }); 
 
 /* ── Themes, sound, wake lock ──────────────────────────────── */
 const loadedFonts = new Set();
+let fxTheme = null;
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setFx(name) {
+  // A layer of atmosphere behind (or, for noir, over) the page. Never clickable.
+  if (name === fxTheme) return;
+  fxTheme = name;
+  const fx = $('#fx'); if (!fx) return;
+  fx.innerHTML = '';
+  if (name === 'noir') fx.innerHTML = '<div class="blinds"></div><div class="sweep"></div><div class="grain"></div><div class="vignette"></div>';
+  if (name === 'aero' && !calm) {
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement('span'), size = 14 + Math.random() * 60;
+      b.className = 'bubble';
+      b.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;--d:${14 + Math.random() * 16}s;--delay:${-Math.random() * 30}s;--sway:${(Math.random() * 80 - 40).toFixed(0)}px`;
+      fx.appendChild(b);
+    }
+  }
+}
+function typeOut(el) {
+  // Noir only: the task types itself onto the case file when a slice starts.
+  if (!el || calm) return;
+  const text = el.textContent; el.textContent = '';
+  const step = Math.max(12, Math.min(40, 1100 / text.length));
+  let i = 0;
+  const go = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(go, step); };
+  go();
+}
 function applyTheme(name) {
   document.body.dataset.theme = name || '';
+  setFx(name || '');
   if (name && THEME_FONTS[name] && !loadedFonts.has(name)) {
     loadedFonts.add(name);
     const l = document.createElement('link');
@@ -382,7 +413,7 @@ function bindQuickAdd() {
 
 function viewRun() {
   const t = S.tasks[session.taskId];
-  main.innerHTML = `<div class="card">
+  main.innerHTML = `<div class="card run">
     <div class="meta">${esc(session.theme)} · ${session.sliceMin}-minute slice</div>
     <div class="timer" id="timer">--:--</div>
     <div class="bar"><i id="bar"></i></div>
@@ -401,6 +432,7 @@ function viewRun() {
     const bar = $('#bar'); if (bar) bar.style.width = (100 * (1 - left / (session.sliceMin * MIN))) + '%';
     document.title = `${txt} · Зараз`;
   };
+  if (session.theme === 'noir' && renderedView !== 'run') typeOut(main.querySelector('.task-text'));
   tick(); tickTimer = setInterval(tick, 1000);
 }
 

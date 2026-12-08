@@ -136,3 +136,102 @@ body[data-theme="swave"] {
   --timer-font: 'Orbitron', sans-serif;
 }
 body[data-theme="swave"] .btn.primary:hover { box-shadow: 0 0 15px rgba(255, 77, 77, .6); }
+/* Noir drains the color from everything, stickers included. On <html> so fixed layers keep working. */
+html:has(body[data-theme="noir"]) { filter: grayscale(1); }
+
+/* ═══════════════ Set 2: CSS-only themes ═══════════════ */
+
+/* ── Film noir: a case file on a desk, blinds across everything ── */
+body[data-theme="noir"] {
+  --bg: #0d0d0d;
+  --bg-image: radial-gradient(ellipse 70% 55% at 35% 18%, #6b6b6b 0%, #2b2b2b 45%, #0c0c0c 85%);
+  --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #1a1a1a; --muted: #5c5a55; --card: #e9e4d6; --line: #2a2a2a; --radius: 2px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, .7);
+  --accent: #a3121b; --accent-ink: #f4f1ea; --accent-hover: #7d0d14;
+  --chip: #d8d2c2; --chip-ink: #1a1a1a; --chip-on: #1a1a1a; --chip-on-ink: #e9e4d6;
+  --font: 'Special Elite', 'Courier New', monospace; --font-title: 'Bebas Neue', sans-serif;
+  --brand: "ZARAZ"; --title-color: #f1ede4; --title-size: 2.3rem; --title-shadow: 0 0 18px rgba(255,255,255,.25);
+  --nav-ink: #d8d2c2; --timer-font: 'Special Elite', monospace; --timer-color: #1a1a1a;
+}
+body[data-theme="noir"] .brand { letter-spacing: .1em; }
+body[data-theme="noir"] .card { position: relative; }
+body[data-theme="noir"] article.card::after, body[data-theme="noir"] .card.run::after {
+  content: "CASE FILE"; position: absolute; top: 12px; right: 14px; transform: rotate(6deg);
+  font-family: 'Bebas Neue', sans-serif; letter-spacing: .12em; font-size: .95rem; color: #a3121b;
+  border: 2px solid #a3121b; padding: 0 6px; opacity: .75; pointer-events: none;
+}
+body[data-theme="noir"] .task-text { padding-right: 4.5rem; }
+body[data-theme="noir"] #fx { z-index: 3; }
+#fx .blinds { position: absolute; inset: -30%; mix-blend-mode: multiply;
+  background: repeating-linear-gradient(-28deg, rgba(0,0,0,0) 0 38px, rgba(0,0,0,.26) 38px 62px); }
+#fx .sweep { position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(100deg, transparent 42%, rgba(255,240,210,.12) 50%, transparent 58%);
+  background-size: 320% 100%; animation: sweep 26s linear infinite; }
+#fx .grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .13; mix-blend-mode: overlay; }
+#fx .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+@keyframes sweep { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+
+/* ── Frutiger Aero: glass, gloss, sky, bubbles ── */
+body[data-theme="aero"] {
+  --bg: #9fdcff;
+  --bg-image: radial-gradient(ellipse 60% 30% at 80% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+              radial-gradient(ellipse 140% 45% at 30% 112%, #3fae2a 0 48%, rgba(63,174,42,0) 49%),
+              radial-gradient(ellipse 120% 40% at 85% 118%, #7fd35a 0 52%, rgba(127,211,90,0) 53%),
+              linear-gradient(180deg, #3aa6ee 0%, #8fd6ff 45%, #e6f8ff 78%);
+  --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #0b2e4f; --muted: #2f5f86; --card: rgba(255, 255, 255, .38); --card-blur: blur(14px) saturate(1.5);
+  --line: rgba(255, 255, 255, .85); --radius: 20px;
+  --shadow: 0 10px 34px rgba(0, 70, 140, .28), inset 0 1px 0 rgba(255, 255, 255, .95);
+  --accent: linear-gradient(180deg, #8fe6ff 0%, #34b8f2 49%, #0a8ad6 50%, #3fcaff 100%); --accent-ink: #fff;
+  --accent-border: 1px solid #0a6ea8; --accent-hover: linear-gradient(180deg, #a8eeff 0%, #4cc4f5 49%, #149be6 50%, #5fd4ff 100%);
+  --chip: linear-gradient(180deg, #ffffff 0%, #eef7ff 50%, #dcefff 51%, #f4fbff 100%); --chip-ink: #0b2e4f;
+  --chip-on: linear-gradient(180deg, #b6f08f 0%, #63c93a 49%, #3da922 50%, #7fdc4e 100%); --chip-on-ink: #fff;
+  --font: 'Segoe UI', 'Nunito', system-ui, sans-serif; --font-title: 'Nunito', 'Segoe UI', sans-serif;
+  --brand: "Zaraz"; --title-color: #0a6fb3; --title-size: 2.3rem;
+  --title-shadow: 0 1px 0 #fff, 0 0 16px rgba(255,255,255,.9); --header-bg: rgba(255,255,255,.35);
+  --timer-color: #0a5f9c;
+}
+body[data-theme="aero"] .brand { font-weight: 800; }
+body[data-theme="aero"] .card, body[data-theme="aero"] header.top { position: relative; overflow: hidden; }
+body[data-theme="aero"] header.top { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.8); border-radius: 16px; }
+body[data-theme="aero"] .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.08)); border-radius: var(--radius) var(--radius) 50% 50% / var(--radius) var(--radius) 14px 14px; }
+body[data-theme="aero"] .btn, body[data-theme="aero"] .chip { text-shadow: 0 1px 0 rgba(255,255,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px rgba(0,60,120,.25); border: 1px solid rgba(10,110,168,.35); }
+body[data-theme="aero"] .btn.primary, body[data-theme="aero"] .chip.on { text-shadow: 0 1px 1px rgba(0,50,100,.5); }
+body[data-theme="aero"] .btn.primary { border-radius: 999px; }
+body[data-theme="aero"] .timer { text-shadow: 0 1px 0 #fff, 0 0 20px rgba(255,255,255,.9); font-weight: 300; }
+#fx .bubble { position: absolute; bottom: -90px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.12) 20%, rgba(150,225,255,.10) 55%, rgba(255,255,255,.55) 69%, rgba(190,160,255,.35) 72%, rgba(255,255,255,0) 74%);
+  animation: rise var(--d) linear var(--delay) infinite; }
+@keyframes rise { 0% { transform: translate(0, 0); } 50% { transform: translate(var(--sway), -60vh); } 100% { transform: translate(0, -125vh); } }
+
+/* ── Hutsul: wool, wood, embroidery ── */
+body[data-theme="hutsul"] {
+  --bg: #1d1410;
+  --bg-image: linear-gradient(rgba(20,12,8,.45), rgba(20,12,8,.45)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Crect width='56' height='56' fill='%231d1410'/%3E %3Cpolygon points='28,5 51,28 28,51 5,28' fill='none' stroke='%237e1517' stroke-width='5'/%3E %3Cpolygon points='28,16 40,28 28,40 16,28' fill='%239c7322'/%3E%3Crect x='26' y='21' width='4' height='14' fill='%231d1410'/%3E%3Crect x='21' y='26' width='14' height='4' fill='%231d1410'/%3E %3Cpolygon points='0,0 7,0 0,7' fill='%2324572e'/%3E%3Cpolygon points='56,0 49,0 56,7' fill='%2324572e'/%3E%3Cpolygon points='0,56 7,56 0,49' fill='%2324572e'/%3E%3Cpolygon points='56,56 49,56 56,49' fill='%2324572e'/%3E%3C/svg%3E");
+  --bg-size: auto, 56px 56px; --bg-repeat: repeat;
+  --ink: #2a1a12; --muted: #6e4b34; --card: #f6efe0; --line: #c9b38f; --radius: 4px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .55);
+  --accent: #a3161b; --accent-ink: #fff6e0; --accent-hover: #7f1015;
+  --chip: #fbf6ea; --chip-ink: #2a1a12; --chip-on: #1d1410; --chip-on-ink: #e0a526;
+  --font: 'Lora', Georgia, serif; --font-ui: 'PT Sans', sans-serif; --font-title: 'Ruslan Display', serif;
+  --brand: "Зараз"; --title-color: #e0a526; --title-size: 2.3rem; --title-shadow: 0 2px 0 #7e1517;
+  --header-bg: #1d1410; --nav-ink: #f6efe0; --timer-font: 'Ruslan Display', serif; --timer-color: #a3161b;
+}
+body[data-theme="hutsul"] header.top { position: relative; padding-bottom: 20px; border-radius: 4px; }
+body[data-theme="hutsul"] header.top::after, body[data-theme="hutsul"] .card::before, body[data-theme="hutsul"] .card::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Crect width='28' height='16' fill='%23a3161b'/%3E %3Cpolygon points='0,0 7,5 14,0' fill='%231d1410'/%3E%3Cpolygon points='14,0 21,5 28,0' fill='%231d1410'/%3E %3Cpolygon points='0,16 7,11 14,16' fill='%231d1410'/%3E%3Cpolygon points='14,16 21,11 28,16' fill='%231d1410'/%3E %3Cpolygon points='10,8 14,4 18,8 14,12' fill='%23e0a526'/%3E%3Crect x='13' y='7' width='2' height='2' fill='%23a3161b'/%3E %3Cpolygon points='0,5 3,8 0,11' fill='%232e7d3e'/%3E%3Cpolygon points='28,5 25,8 28,11' fill='%232e7d3e'/%3E%3C/svg%3E") repeat-x; background-size: 28px 16px; pointer-events: none; }
+body[data-theme="hutsul"] header.top::after { bottom: 0; }
+body[data-theme="hutsul"] .card { position: relative; padding-top: 32px; padding-bottom: 32px; overflow: hidden; }
+body[data-theme="hutsul"] .card::before { top: 0; }
+body[data-theme="hutsul"] .card::after { bottom: 0; }
+body[data-theme="hutsul"] .card.run::before, body[data-theme="hutsul"] .card.run::after { animation: stitch 1.4s steps(28) both; }
+body[data-theme="hutsul"] .btn.primary { outline: 2px dashed #e0a526; outline-offset: -7px; }
+body[data-theme="hutsul"] .chip { border-color: #a3161b; }
+@keyframes stitch { from { right: 100%; } to { right: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #fx .sweep, #fx .bubble { animation: none; display: none; }
+  body[data-theme="hutsul"] .card.run::before, body[data-theme="hutsul"] .card.run::after { animation: none; }
+}

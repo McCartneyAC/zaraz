@@ -37,7 +37,8 @@ body {
 }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-.wrap { max-width: 36rem; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 14px 90px; }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.wrap { position: relative; z-index: 1; max-width: 36rem; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 14px 90px; }
 header.top {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 14px;
   padding: 6px 12px; border-radius: 12px; background: var(--header-bg); border: var(--header-border);
@@ -45,7 +46,8 @@ header.top {
 .brand { margin: 0; font-family: var(--font-title); font-size: min(var(--title-size), 8vw); color: var(--title-color);
   text-shadow: var(--title-shadow); font-weight: 600; line-height: 1.1; white-space: nowrap; }
 .brand::before { content: var(--brand); }
-nav { display: flex; gap: 2px; align-items: center; }
+nav { display: flex; gap: 2px; align-items: center; flex-shrink: 0; }
+nav button { white-space: nowrap; }
 nav button { background: none; border: 0; padding: 6px 7px; border-radius: 8px; font-family: var(--font-ui);
   font-size: .85rem; color: var(--nav-ink); opacity: .7; }
 nav button.on { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
@@ -161,6 +163,7 @@ h3.h { font-family: var(--font-ui); font-size: .8rem; text-transform: uppercase;
 </style>
 </head>
 <body>
+<div id="fx" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
     <h1 class="brand" aria-label="Зараз"></h1>
