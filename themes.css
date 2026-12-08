@@ -1,0 +1,138 @@
+/* Зараз — themes.
+   The plain "paper" look lives in index.html. Each theme below is applied at
+   random when a slice starts, as a reward for starting. A theme only sets the
+   variables the layout reads, plus a few flourishes of its own.
+   Fonts load on demand: see THEME_FONTS in app.js. */
+
+/* ── Academia ─────────────────────────────────────────────── */
+body[data-theme="academia"] {
+  --bg: #e9dcc3; --bg-image: url(img/academia.jpg); --bg-size: 560px auto; --bg-repeat: repeat;
+  --ink: #3e3531; --muted: #6d5d52; --card: rgba(244, 225, 201, .95); --line: #3e3531;
+  --border-w: 2px; --border-style: dashed; --radius: 4px;
+  --accent: #cbb18a; --accent-ink: #3e3531; --accent-border: 2px solid #3e3531; --accent-hover: #a47d50;
+  --chip: #ede0d4; --chip-on: #3e3531; --chip-on-ink: #f4e1c9;
+  --font: 'Cormorant Garamond', serif; --font-task: 'Cormorant Garamond', serif;
+  --font-title: 'Dancing Script', cursive; --brand: "Zaraz"; --title-size: 2.6rem;
+  --header-bg: rgba(237, 224, 212, .93);
+}
+body[data-theme="academia"] .task-text { font-weight: 600; }
+
+/* ── Cottagecore ──────────────────────────────────────────── */
+body[data-theme="cottagecore"] {
+  --bg: #f7f3e9; --bg-image: url(img/cottagecore.jpg); --bg-size: 700px auto; --bg-repeat: repeat;
+  --ink: #3e3d32; --muted: #6b5a4a; --card: rgba(255, 255, 255, .72); --card-blur: blur(5px);
+  --line: #d1bfa5; --border-w: 2px; --radius: 12px;
+  --accent: #d8e1d1; --accent-ink: #3e3d32; --accent-border: 2px solid #bfa17d; --accent-hover: #c1d2b5;
+  --chip: #f1e8d8; --chip-on: #6b4b3a; --chip-on-ink: #fff8ee;
+  --font: 'Homemade Apple', cursive; --font-task: 'Cormorant Garamond', serif;
+  --font-title: 'Cinzel', serif; --brand: "Zaraz"; --title-color: #6b4b3a;
+  --title-shadow: 2px 2px 5px rgba(107, 75, 58, .4); --header-bg: rgba(255, 255, 255, .55);
+}
+body[data-theme="cottagecore"] .btn, body[data-theme="cottagecore"] .chip { font-size: .85rem; line-height: 2; }
+body[data-theme="cottagecore"] .task-text { font-weight: 600; }
+
+/* ── Cyberpunk (vaporwave grid + the bust) ───────────────── */
+body[data-theme="cyberpunk"] {
+  --bg: #121212; --bg-image: url(img/cyberpunk.jpg); --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #ffffff; --muted: #b9a7d9; --card: rgba(18, 18, 18, .84); --line: #00ffcc; --border-w: 2px; --radius: 4px;
+  --shadow: 0 0 20px rgba(0, 255, 204, .45);
+  --accent: #ff00ff; --accent-ink: #1e1e1e; --accent-hover: #cc00cc;
+  --chip: #1a1a1a; --chip-ink: #fff; --chip-on: #00ffcc; --chip-on-ink: #121212;
+  --font: 'Audiowide', sans-serif; --font-title: 'Sixtyfour Convergence', 'Audiowide', monospace;
+  --brand: "ZARAZ"; --title-color: #00ffcc; --title-size: 1.7rem;
+  --title-shadow: 0 0 20px #00ffcc, 0 0 30px #ff00ff; --header-bg: rgba(0, 0, 0, .7);
+  --timer-color: #00ffcc;
+}
+body[data-theme="cyberpunk"] .bust { display: block; }
+body[data-theme="cyberpunk"] .timer { text-shadow: 0 0 18px #00ffcc, 0 0 36px #ff00ff; }
+
+/* ── Flat ─────────────────────────────────────────────────── */
+body[data-theme="flat"] {
+  --bg: #f8f9fa; --ink: #212529; --muted: #6c757d; --card: #ffffff; --line: #ced4da; --radius: 4px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  --accent: #007bff; --accent-ink: #fff; --accent-hover: #0056b3;
+  --chip: #e9ecef; --chip-on: #007bff; --chip-on-ink: #fff;
+  --font: 'Raleway', sans-serif; --font-title: 'Bebas Neue', sans-serif; --brand: "ZARAZ";
+  --title-color: #007bff; --title-size: 2.6rem; --timer-font: 'Bebas Neue', sans-serif;
+}
+
+/* ── IDE ──────────────────────────────────────────────────── */
+body[data-theme="ide"] {
+  --bg: #1e1e1e; --ink: #e8e8e8; --muted: #8a9a8a; --card: #2b2b2b; --line: #39d462; --border-w: 2px; --radius: 4px;
+  --shadow: none; --accent: #39d462; --accent-ink: #1e1e1e; --accent-hover: #178048;
+  --chip: #333; --chip-ink: #e8e8e8; --chip-on: #39d462; --chip-on-ink: #1e1e1e;
+  --font: 'Space Mono', monospace; --font-title: 'Space Mono', monospace; --brand: "> zaraz";
+  --title-color: #39d462; --title-size: 1.6rem; --timer-color: #39d462;
+}
+body[data-theme="ide"] .brand::after { content: "_"; animation: blink 1s steps(1) infinite; }
+body[data-theme="ide"] .meta::before { content: "// "; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── Kid (loose-leaf paper) ───────────────────────────────── */
+body[data-theme="kid"] {
+  --bg: #fdfdf4;
+  --bg-image: linear-gradient(90deg, transparent 46px, #ff9c9c 46px, #ff9c9c 48px, transparent 48px),
+              repeating-linear-gradient(transparent 0 31px, #a7c7e7 31px 32px);
+  --bg-size: auto; --ink: #333; --muted: #777; --card: rgba(255, 255, 255, .92);
+  --line: #87cefa; --border-w: 2px; --border-style: dashed; --radius: 6px;
+  --accent: #98fb98; --accent-ink: #1e1e1e; --accent-border: 2px solid #ff69b4; --accent-hover: #76eec6;
+  --chip: #fff; --chip-on: #ff6347; --chip-on-ink: #fff;
+  --font: 'Edu AU VIC WA NT Guides', cursive; --font-title: 'Fredericka the Great', cursive;
+  --brand: "Zaraz"; --title-color: #ff6347; --title-size: 2.6rem; --timer-color: #ff6347;
+}
+body[data-theme="kid"] .card { transform: rotate(-.6deg); }
+
+/* ── Newspaper ────────────────────────────────────────────── */
+body[data-theme="newspaper"] {
+  --bg: #f4f4f4; --bg-image: url(img/newspaper.jpg); --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #222; --muted: #555; --card: rgba(244, 244, 244, .95); --line: #222; --radius: 0;
+  --accent: #333; --accent-ink: #fff; --accent-hover: #555;
+  --chip: #e0e0e0; --chip-on: #222; --chip-on-ink: #fff;
+  --font: 'Raleway', sans-serif; --font-task: 'Italiana', serif; --font-title: 'UnifrakturMaguntia', serif;
+  --brand: "Zaraz"; --title-color: #000; --title-size: 2.8rem; --header-bg: rgba(240, 240, 240, .75);
+  --timer-font: 'Italiana', serif;
+}
+body[data-theme="newspaper"] .card { border-top: 6px double #222; border-bottom: 6px double #222; }
+body[data-theme="newspaper"] .task-text { font-size: 2rem; }
+
+/* ── Zen ──────────────────────────────────────────────────── */
+body[data-theme="zen"] {
+  --bg: #f2f2ef; --bg-image: url(img/zen.jpg); --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #333; --muted: #6f6f6f; --card: rgba(255, 255, 255, .8); --card-blur: blur(3px);
+  --line: #333; --radius: 10px; --shadow: 0 0 15px rgba(0, 0, 0, .12);
+  --accent: #fff; --accent-ink: #333; --accent-border: 1px solid #333; --accent-hover: #dfe7e1;
+  --chip: rgba(255, 255, 255, .7); --chip-on: #333; --chip-on-ink: #fff;
+  --font: 'Raleway', sans-serif; --font-title: 'Nanum Brush Script', cursive; --brand: "Zaraz";
+  --title-size: 3rem; --header-bg: rgba(255, 255, 255, .6); --timer-font: 'Raleway', sans-serif;
+}
+body[data-theme="zen"] .timer { font-weight: 200; }
+
+/* ── Swing (art deco) ─────────────────────────────────────── */
+body[data-theme="swing"] {
+  --bg: #1f2a3a;
+  --bg-image: repeating-radial-gradient(circle at 50% 100%, #1f2a3a 0 13px, #b88b4a 13px 15px, #1f2a3a 15px 26px);
+  --bg-size: 64px 32px; --bg-repeat: repeat;
+  --ink: #2c1f1f; --muted: #6e5a4a; --card: #f5f3e7; --line: #b88b4a; --border-w: 2px; --radius: 8px;
+  --shadow: 0 0 12px rgba(0, 0, 0, .35);
+  --accent: #7b503b; --accent-ink: #f5f5f5; --accent-hover: #5e3e2b;
+  --chip: #efd9b4; --chip-on: #2c1f1f; --chip-on-ink: #efd9b4;
+  --font: 'Cormorant Garamond', serif; --font-ui: 'Space Mono', monospace;
+  --font-title: 'Limelight', serif; --brand: "Zaraz"; --title-color: #b88b4a;
+  --title-shadow: 0 0 8px rgba(0, 0, 0, .6); --header-bg: rgba(245, 243, 231, .9);
+  --header-border: 3px solid #b88b4a; --nav-ink: #2c1f1f;
+}
+body[data-theme="swing"] .task-text { font-weight: 600; }
+
+/* ── Sovietwave / retrofuturism ───────────────────────────── */
+body[data-theme="swave"] {
+  --bg: #2a0f0f; --bg-image: url(img/cosmos.jpg); --bg-size: cover; --bg-repeat: no-repeat;
+  --ink: #e6e6e6; --muted: #c4c4c4; --card: rgba(46, 46, 46, .92); --line: #ffcc00; --border-w: 2px; --radius: 8px;
+  --shadow: 0 0 12px rgba(0, 0, 0, .4);
+  --accent: #303030; --accent-ink: #ffcc00; --accent-border: 2px solid #ffcc00; --accent-hover: #ff4d4d;
+  --chip: #3a3a3a; --chip-ink: #e6e6e6; --chip-on: #ffcc00; --chip-on-ink: #2e2e2e;
+  --font: 'Roboto', sans-serif; --font-title: 'Orbitron', sans-serif; --brand: "ZARAZ";
+  --title-color: #ff4d4d; --title-size: 2rem; --title-shadow: 0 0 12px rgba(0, 0, 0, .8);
+  --header-bg: rgba(0, 0, 0, .7); --header-border: 3px solid #ff4d4d; --timer-color: #ffcc00;
+  --timer-font: 'Orbitron', sans-serif;
+}
+body[data-theme="swave"] .btn.primary:hover { box-shadow: 0 0 15px rgba(255, 77, 77, .6); }
